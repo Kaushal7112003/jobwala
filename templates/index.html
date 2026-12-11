@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<!-- Carousel Start -->
+<div class="container-fluid p-0">
+    <div class="owl-carousel header-carousel position-relative">
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/new2.png" alt="Candidate Home">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                style="background: rgba(43, 57, 64, .5);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Find The Perfect Job That You Deserved</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Welcome back! Search live openings, apply with your CV, and track your applications.</p>
+                            <a href="/joblist" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Search A Job</a>
+                            <a href="/my-applications" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">My Applications</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/newgroup2.jpg" alt="Startup Jobs">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                style="background: rgba(43, 57, 64, .5);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Find The Best Startup Job That Fit You</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Analyze your resume, check skill gaps, and apply directly from your dashboard.</p>
+                            <a href="/ai-hub" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">AI Career Hub</a>
+                            <a href="/profile" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">My Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Carousel End -->
+
+{% with search_route='/joblist' %}
+    {% include '_search_and_categories.html' %}
+{% endwith %}
+
+{% with detail_route='/jobdetail', list_route='/joblist' %}
+    {% include '_job_cards.html' %}
+{% endwith %}
+{% endblock body %}

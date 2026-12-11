@@ -1,0 +1,511 @@
+{% extends 'base3.html' if session.get('company_id') else ('base.html' if session.get('user_id') else 'base2.html') %}
+
+{% block body %}
+<!-- Header Start -->
+<div class="container-xxl py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <span class="badge bg-primary px-3 py-2 mb-3">
+            AI Resume, Job Matching, Roadmap, Mock Interview &amp; Tracker
+        </span>
+        <h1 class="display-3 text-white mb-2 animated slideInDown">Jobwala AI Career Hub</h1>
+        <p class="text-white-50 mb-0">Upload your PDF resume to extract skills, match against live Jobwala openings, diagnose skill gaps, build a roadmap, and practice interviews.</p>
+    </div>
+</div>
+<!-- Header End -->
+
+<div class="container-xxl pb-5">
+    <div class="container">
+        <!-- Navigation Pills -->
+        <ul class="nav nav-pills justify-content-center mb-4 gap-2" id="aiHubTabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#pane-resume" type="button"><i class="fa fa-file-pdf me-2"></i>Resume &amp; Job Match</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#pane-roadmap" type="button"><i class="fa fa-map me-2"></i>Career Roadmap</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#pane-interview" type="button"><i class="fa fa-microphone me-2"></i>AI Mock Interview</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#pane-tracker" type="button"><i class="fa fa-tasks me-2"></i>Application Tracker</button></li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- 1. RESUME PDF + ANALYSIS + JOB MATCHING + SKILL GAPS -->
+            <div class="tab-pane fade show active" id="pane-resume">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm h-100">
+                            <h4 class="mb-3"><i class="fa fa-upload text-primary me-2"></i>Upload Resume PDF</h4>
+                            <form id="ai-resume-form" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="resume_pdf" class="form-label fw-semibold">Choose PDF or TXT Resume</label>
+                                    <input type="file" id="resume_pdf" name="resume_pdf" accept=".pdf,.txt" class="form-control rounded-3">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="resume_text" class="form-label fw-semibold">Or Paste Resume Text</label>
+                                    <textarea id="resume_text" name="resume_text" rows="6" class="form-control rounded-3"
+                                        placeholder="Paste skills, projects, experience (e.g., Built Flask and MySQL web apps with Python, HTML, CSS, JavaScript, Bootstrap, Git)..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold">
+                                    Analyze Resume &amp; Match Jobs <i class="fa fa-magic ms-2"></i>
+                                </button>
+                            </form>
+                            <div id="resume-status-msg" class="mt-3 small"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm mb-4" id="ai-analysis-card">
+                            {% if parsed_resume %}
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <span class="badge bg-light text-primary border mb-1">Latest Saved Analysis</span>
+                                    <h4 class="mb-0">{{ parsed_resume.filename }}</h4>
+                                </div>
+                                <span class="badge bg-success fs-6 rounded-pill px-3 py-2">ATS: {{ parsed_resume.ats_score }}/100</span>
+                            </div>
+                            <h6 class="fw-bold mb-2">Extracted Skills</h6>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                {% for sk in parsed_resume.skills %}
+                                    <span class="badge bg-light text-primary border">{{ sk }}</span>
+                                {% else %}
+                                    <span class="text-muted small">No known skills detected yet.</span>
+                                {% endfor %}
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-success">Strengths</h6>
+                                    <ul class="small text-muted ps-3">
+                                        {% for s in parsed_resume.strengths %}<li>{{ s }}</li>{% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-warning">Improvements</h6>
+                                    <ul class="small text-muted ps-3">
+                                        {% for imp in parsed_resume.improvements %}<li>{{ imp }}</li>{% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="text-center py-4">
+                                <i class="fa fa-file-alt fa-3x text-primary mb-3"></i>
+                                <h5>Upload or Paste Your Resume</h5>
+                                <p class="text-muted mb-0">Jobwala will score ATS readiness, extract your skills, and rank live openings with skill-gap analysis.</p>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Live Job Match & Gap List -->
+                        <div id="ai-matches-container">
+                            {% if matched_jobs %}
+                            <h5 class="mb-3">Live Jobwala Matches &amp; Skill Gaps</h5>
+                            {% for m in matched_jobs[:4] %}
+                            <div class="job-item p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">{{ m.job_name }}</h6>
+                                        <small class="text-muted">{{ m.country_name }} &bull; {{ m.job_type }}</small>
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill px-3 py-2">{{ m.match_score }}% Match</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-1 mb-2">
+                                    {% for ok in m.matched_skills %}<span class="badge bg-success-subtle text-success border">{{ ok }}</span>{% endfor %}
+                                    {% for gap in m.missing_skills %}<span class="badge bg-warning-subtle text-dark border">+ {{ gap }} (Gap)</span>{% endfor %}
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="/job-detail2/{{ m.job_id }}" class="btn btn-sm btn-outline-primary rounded-pill">View Job</a>
+                                    <button type="button" class="btn btn-sm btn-primary rounded-pill gen-roadmap-btn"
+                                        data-job-id="{{ m.job_id }}" data-role="{{ m.job_name }}" data-missing='{{ m.missing_skills | tojson }}'>
+                                        Build Roadmap for Gaps
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PERSONALIZED CAREER ROADMAP -->
+            <div class="tab-pane fade" id="pane-roadmap">
+                <div class="bg-white border rounded-4 p-4 shadow-sm">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div>
+                            <h4 class="mb-1"><i class="fa fa-map-signs text-primary me-2"></i>Personalized Career Roadmap</h4>
+                            <p class="text-muted mb-0 small">Generate weekly learning milestones tailored to close skill gaps for any Jobwala role.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <select id="roadmap-job-select" class="form-select rounded-pill">
+                                {% for j in jobs %}
+                                    <option value="{{ j.id }}">{{ j.job_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="button" id="create-roadmap-btn" class="btn btn-primary rounded-pill px-4 text-nowrap">Generate Roadmap</button>
+                        </div>
+                    </div>
+
+                    <div id="roadmap-container">
+                        {% if roadmap %}
+                        <h5 class="mb-3">Target Role: <span class="text-primary">{{ roadmap.target_role }}</span></h5>
+                        <div class="list-group">
+                            {% for t in roadmap.tasks %}
+                            <label class="list-group-item d-flex align-items-start gap-3 p-3 rounded-3 mb-2 border">
+                                <input class="form-check-input mt-1 roadmap-toggle" type="checkbox"
+                                    data-roadmap-id="{{ roadmap.id }}" data-week="{{ t.week }}"
+                                    {% if t.completed %}checked{% endif %}>
+                                <div>
+                                    <strong>Week {{ t.week }}: {{ t.topic }}</strong>
+                                    <div class="small text-muted">{{ t.description }}</div>
+                                </div>
+                            </label>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center py-4 mb-0">Select a target Jobwala role above and click <strong>Generate Roadmap</strong>.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. AI MOCK INTERVIEW -->
+            <div class="tab-pane fade" id="pane-interview">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm">
+                            <h4 class="mb-3"><i class="fa fa-robot text-primary me-2"></i>AI Mock Interview Simulator</h4>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <select id="interview-job-select" class="form-select rounded-pill flex-grow-1">
+                                    {% for j in jobs %}
+                                        <option value="{{ j.id }}">{{ j.job_name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="button" id="start-interview-btn" class="btn btn-primary rounded-pill px-4">Start / Next Question</button>
+                            </div>
+
+                            <div class="p-3 rounded-3 bg-light border mb-3">
+                                <small class="text-uppercase text-primary fw-bold d-block mb-1">Interviewer Question</small>
+                                <p id="interview-question-text" class="mb-0 fw-semibold">Click "Start / Next Question" to begin your mock interview.</p>
+                            </div>
+
+                            <textarea id="interview-answer-input" rows="4" class="form-control rounded-3 mb-3"
+                                placeholder="Type your answer here (include technologies used, architecture choices, and outcomes)..."></textarea>
+                            <button type="button" id="submit-answer-btn" class="btn btn-primary rounded-pill px-4">
+                                Evaluate Answer <i class="fa fa-paper-plane ms-2"></i>
+                            </button>
+
+                            <div id="interview-feedback-box" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm">
+                            <h5 class="mb-3">Recent Interview Scores (MySQL)</h5>
+                            <div id="interview-history-list" class="d-grid gap-2">
+                                {% for log in interview_logs %}
+                                <div class="p-3 border rounded-3">
+                                    <div class="d-flex justify-content-between">
+                                        <strong class="small">{{ log.target_role }}</strong>
+                                        <span class="badge bg-success">{{ log.score }}/10</span>
+                                    </div>
+                                    <small class="text-muted d-block mt-1">{{ log.feedback }}</small>
+                                </div>
+                                {% else %}
+                                <p class="text-muted small mb-0">Your evaluated interview responses will appear here.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. JOB APPLICATION TRACKER -->
+            <div class="tab-pane fade" id="pane-tracker">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm">
+                            <h4 class="mb-3"><i class="fa fa-plus-circle text-primary me-2"></i>Track Application</h4>
+                            <form id="tracker-add-form">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Company Name</label>
+                                    <input type="text" id="tr-company" class="form-control rounded-3" placeholder="e.g. Infosys / Startup" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Role Title</label>
+                                    <input type="text" id="tr-role" class="form-control rounded-3" placeholder="e.g. Python Flask Developer" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Status</label>
+                                    <select id="tr-status" class="form-select rounded-3">
+                                        <option value="Saved">Saved</option>
+                                        <option value="Applied">Applied</option>
+                                        <option value="Interviewing">Interviewing</option>
+                                        <option value="Offer">Offer</option>
+                                        <option value="Rejected">Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Notes</label>
+                                    <textarea id="tr-notes" rows="2" class="form-control rounded-3" placeholder="Referral, interview date, salary..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill">Add to Tracker</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="bg-white border rounded-4 p-4 shadow-sm">
+                            <h4 class="mb-3">Application Pipeline (MySQL)</h4>
+                            <div class="table-responsive">
+                                <table class="table align-middle" id="tracker-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Company</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th>Notes</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in tracker_items %}
+                                        <tr data-track-id="{{ item.id }}">
+                                            <td class="fw-semibold">{{ item.company_name }}</td>
+                                            <td>{{ item.role_title }}</td>
+                                            <td>
+                                                <select class="form-select form-select-sm tracker-status-select" data-track-id="{{ item.id }}">
+                                                    {% for st in ['Saved', 'Applied', 'Interviewing', 'Offer', 'Rejected'] %}
+                                                        <option value="{{ st }}" {% if item.status == st %}selected{% endif %}>{{ st }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </td>
+                                            <td class="small text-muted">{{ item.notes }}</td>
+                                            <td><button type="button" class="btn btn-sm btn-outline-danger tracker-del-btn" data-track-id="{{ item.id }}"><i class="fa fa-trash"></i></button></td>
+                                        </tr>
+                                        {% else %}
+                                        <tr id="tracker-empty-row"><td colspan="5" class="text-center text-muted py-4">No tracked applications yet. Add one on the left!</td></tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+  // 1. Resume PDF Upload + Analysis + Job Matching
+  const resumeForm = document.getElementById('ai-resume-form');
+  const analysisCard = document.getElementById('ai-analysis-card');
+  const matchesContainer = document.getElementById('ai-matches-container');
+  const statusMsg = document.getElementById('resume-status-msg');
+
+  const bindRoadmapButtons = () => {
+    document.querySelectorAll('.gen-roadmap-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const jobId = btn.dataset.jobId;
+        const missing = JSON.parse(btn.dataset.missing || '[]');
+        await generateRoadmap({ job_id: jobId, target_role: btn.dataset.role, missing_skills: missing });
+        document.querySelector('[data-bs-target="#pane-roadmap"]').click();
+      });
+    });
+  };
+  bindRoadmapButtons();
+
+  if (resumeForm) {
+    resumeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMsg.innerHTML = '<span class="text-primary">Analyzing resume &amp; matching live Jobwala jobs...</span>';
+      const fd = new FormData(resumeForm);
+      const res = await fetch('/api/ai/analyze-resume', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        statusMsg.innerHTML = `<span class="text-danger">${data.error || 'Analysis failed'}</span>`;
+        return;
+      }
+      statusMsg.innerHTML = '<span class="text-success">Analysis saved to MySQL!</span>';
+      const a = data.analysis;
+      analysisCard.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div><span class="badge bg-light text-primary border mb-1">Analyzed &amp; Saved</span><h4 class="mb-0">${data.filename}</h4></div>
+          <span class="badge bg-success fs-6 rounded-pill px-3 py-2">ATS: ${a.ats_score}/100</span>
+        </div>
+        <h6 class="fw-bold mb-2">Extracted Skills</h6>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          ${(a.skills || []).map(s => `<span class="badge bg-light text-primary border">${s}</span>`).join('') || '<span class="text-muted small">None detected</span>'}
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6"><h6 class="fw-bold text-success">Strengths</h6><ul class="small text-muted ps-3">${(a.strengths || []).map(x => `<li>${x}</li>`).join('')}</ul></div>
+          <div class="col-md-6"><h6 class="fw-bold text-warning">Improvements</h6><ul class="small text-muted ps-3">${(a.improvements || []).map(x => `<li>${x}</li>`).join('')}</ul></div>
+        </div>
+      `;
+      matchesContainer.innerHTML = `<h5 class="mb-3">Live Jobwala Matches &amp; Skill Gaps</h5>` + (data.matches || []).slice(0, 5).map(m => `
+        <div class="job-item p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div><h6 class="mb-0 fw-bold">${m.job_name}</h6><small class="text-muted">${m.country_name} &bull; ${m.job_type}</small></div>
+            <span class="badge bg-primary rounded-pill px-3 py-2">${m.match_score}% Match</span>
+          </div>
+          <div class="d-flex flex-wrap gap-1 mb-2">
+            ${m.matched_skills.map(s => `<span class="badge bg-success-subtle text-success border">${s}</span>`).join('')}
+            ${m.missing_skills.map(s => `<span class="badge bg-warning-subtle text-dark border">+ ${s} (Gap)</span>`).join('')}
+          </div>
+          <div class="d-flex gap-2">
+            <a href="/job-detail2/${m.job_id}" class="btn btn-sm btn-outline-primary rounded-pill">View Job</a>
+            <button type="button" class="btn btn-sm btn-primary rounded-pill gen-roadmap-btn"
+              data-job-id="${m.job_id}" data-role="${m.job_name}" data-missing='${JSON.stringify(m.missing_skills)}'>
+              Build Roadmap for Gaps
+            </button>
+          </div>
+        </div>
+      `).join('');
+      bindRoadmapButtons();
+    });
+  }
+
+  // 2. Career Roadmap
+  const roadmapContainer = document.getElementById('roadmap-container');
+  const generateRoadmap = async (payload) => {
+    const res = await fetch('/api/ai/roadmap', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const rm = await res.json();
+    if (!res.ok) return;
+    roadmapContainer.innerHTML = `
+      <h5 class="mb-3">Target Role: <span class="text-primary">${rm.target_role}</span></h5>
+      <div class="list-group">
+        ${rm.tasks.map(t => `
+          <label class="list-group-item d-flex align-items-start gap-3 p-3 rounded-3 mb-2 border">
+            <input class="form-check-input mt-1 roadmap-toggle" type="checkbox" data-roadmap-id="${rm.id}" data-week="${t.week}" ${t.completed ? 'checked' : ''}>
+            <div><strong>Week ${t.week}: ${t.topic}</strong><div class="small text-muted">${t.description}</div></div>
+          </label>
+        `).join('')}
+      </div>
+    `;
+    bindRoadmapToggles();
+  };
+
+  const bindRoadmapToggles = () => {
+    document.querySelectorAll('.roadmap-toggle').forEach((cb) => {
+      cb.addEventListener('change', async () => {
+        await fetch(`/api/ai/roadmap/${cb.dataset.roadmapId}/toggle`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ week: Number(cb.dataset.week) }),
+        });
+      });
+    });
+  };
+  bindRoadmapToggles();
+
+  const createRoadmapBtn = document.getElementById('create-roadmap-btn');
+  if (createRoadmapBtn) {
+    createRoadmapBtn.addEventListener('click', () => {
+      const sel = document.getElementById('roadmap-job-select');
+      generateRoadmap({ job_id: sel.value });
+    });
+  }
+
+  // 3. AI Mock Interview
+  let interviewTurn = 0;
+  const qTextEl = document.getElementById('interview-question-text');
+  const ansInput = document.getElementById('interview-answer-input');
+  const fbBox = document.getElementById('interview-feedback-box');
+  const historyList = document.getElementById('interview-history-list');
+  const intJobSelect = document.getElementById('interview-job-select');
+
+  document.getElementById('start-interview-btn')?.addEventListener('click', async () => {
+    const res = await fetch('/api/ai/mock-interview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'question', job_id: intJobSelect.value, turn_index: interviewTurn }),
+    });
+    const data = await res.json();
+    qTextEl.textContent = data.question;
+    interviewTurn = data.turn_index;
+  });
+
+  document.getElementById('submit-answer-btn')?.addEventListener('click', async () => {
+    const res = await fetch('/api/ai/mock-interview', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'evaluate',
+        job_id: intJobSelect.value,
+        turn_index: interviewTurn,
+        question: qTextEl.textContent,
+        answer: ansInput.value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      fbBox.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+      return;
+    }
+    const ev = data.evaluation;
+    fbBox.innerHTML = `<div class="alert alert-success"><strong>Score: ${ev.score}/10</strong> &mdash; ${ev.feedback}</div>`;
+    if (historyList) {
+      const card = document.createElement('div');
+      card.className = 'p-3 border rounded-3';
+      card.innerHTML = `<div class="d-flex justify-content-between"><strong class="small">${intJobSelect.options[intJobSelect.selectedIndex].text}</strong><span class="badge bg-success">${ev.score}/10</span></div><small class="text-muted d-block mt-1">${ev.feedback}</small>`;
+      historyList.prepend(card);
+    }
+    ansInput.value = '';
+    qTextEl.textContent = data.next_question;
+    interviewTurn = data.next_turn_index;
+  });
+
+  // 4. Application Tracker
+  const trackerForm = document.getElementById('tracker-add-form');
+  const trackerBody = document.querySelector('#tracker-table tbody');
+
+  const bindTrackerRowEvents = (row) => {
+    row.querySelector('.tracker-status-select')?.addEventListener('change', async (e) => {
+      await fetch(`/api/ai/tracker/${e.target.dataset.trackId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: e.target.value }),
+      });
+    });
+    row.querySelector('.tracker-del-btn')?.addEventListener('click', async (e) => {
+      const id = e.currentTarget.dataset.trackId;
+      await fetch(`/api/ai/tracker/${id}`, { method: 'DELETE' });
+      row.remove();
+    });
+  };
+  document.querySelectorAll('#tracker-table tbody tr[data-track-id]').forEach(bindTrackerRowEvents);
+
+  trackerForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await fetch('/api/ai/tracker', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        company_name: document.getElementById('tr-company').value,
+        role_title: document.getElementById('tr-role').value,
+        status: document.getElementById('tr-status').value,
+        notes: document.getElementById('tr-notes').value,
+      }),
+    });
+    const item = await res.json();
+    if (!res.ok) return;
+    document.getElementById('tracker-empty-row')?.remove();
+    const tr = document.createElement('tr');
+    tr.dataset.trackId = item.id;
+    tr.innerHTML = `
+      <td class="fw-semibold">${item.company_name}</td>
+      <td>${item.role_title}</td>
+      <td>
+        <select class="form-select form-select-sm tracker-status-select" data-track-id="${item.id}">
+          ${['Saved', 'Applied', 'Interviewing', 'Offer', 'Rejected'].map(s => `<option value="${s}" ${s === item.status ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td class="small text-muted">${item.notes}</td>
+      <td><button type="button" class="btn btn-sm btn-outline-danger tracker-del-btn" data-track-id="${item.id}"><i class="fa fa-trash"></i></button></td>
+    `;
+    trackerBody.prepend(tr);
+    bindTrackerRowEvents(tr);
+    trackerForm.reset();
+  });
+})();
+</script>
+{% endblock body %}

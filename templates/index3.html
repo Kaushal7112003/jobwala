@@ -1,0 +1,48 @@
+{% extends 'base3.html' %}
+
+{% block body %}
+<!-- Carousel Start -->
+<div class="container-fluid p-0">
+    <div class="owl-carousel header-carousel position-relative">
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/company.jpg" alt="Company Home">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(43, 57, 64, .5);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Hire The Right Talent Faster</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Post new job openings, edit active listings, and review candidate applications.</p>
+                            <a href="/post" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Post A Job</a>
+                            <a href="/company-applications" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">View Applicants</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="/static/img/company-2.png" alt="Manage Jobs">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(43, 57, 64, .5);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Manage Your Company Job Listings</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">Update salaries, job types, and requirements directly in MySQL.</p>
+                            <a href="/post" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Post A Job</a>
+                            <a href="/job-list2" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">All Listings</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Carousel End -->
+
+{% with search_route='/job-list2' %}
+    {% include '_search_and_categories.html' %}
+{% endwith %}
+
+{% with detail_route='/job-detail2', list_route='/job-list2' %}
+    {% include '_job_cards.html' %}
+{% endwith %}
+{% endblock body %}

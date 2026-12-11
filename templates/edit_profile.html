@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="edit-profile-container">
+    <h2>Edit Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        <!-- Last Name -->
+        <label for="last_name">Last Name:</label>
+        <input type="text" name="last_name" id="last_name" value="{{ user.last_name }}" required>
+
+        <!-- Phone Number (optional) -->
+        <label for="phone">Phone:</label>
+        <input type="text" name="phone" id="phone" value="{{ user.phone }}" placeholder="Enter your number">
+
+        <!-- Bio -->
+        <label for="bio">Bio:</label>
+        <textarea name="bio" id="bio" required>{{ user.bio }}</textarea>
+
+        <!-- Profile Image Upload -->
+        <label for="profile_img">Profile Picture:</label>
+        <input type="file" name="profile_img" id="profile_img">
+
+        <!-- Display current profile picture if available -->
+        {% if user.profile_img %}
+            <p>Current Picture:</p>
+            <img src="{{ normalize_logo(user.profile_img) }}" alt="Profile Picture" style="max-width: 180px; height: auto; margin-bottom: 10px; border-radius: 12px;">
+        {% endif %}
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+    </form>
+</div>
+{% endblock %}

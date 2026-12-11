@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+        <!-- Contact Start -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <h1 class="text-center mb-4">Apply job</h1>
+                <div class="row g-4">
+                    <div class="col-md-12">
+                        <form action="/create_post" method="POST" enctype="multipart/form-data">
+                            <div class="row g-3">
+                                <!-- Job Name -->
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="name" name="name"  placeholder="Name" required>
+                                        <label for="name"> Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="Last_name" name="Last_name" placeholder="Last_Name" required>
+                                        <label for="Last_name">Last_Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="phone" class="form-control" id="phone" name="phone" placeholder="phone" required>
+                                        <label for="phone"> phone</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="email" name="email" placeholder="email" required>
+                                        <label for="email">email</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="city" name="city" placeholder="city" required>
+                                        <label for="city"> city</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="state" name="state" placeholder="state" required>
+                                        <label for="state">state</label>
+                                    </div>
+                                </div>
+        
+                                <!-- Country Name -->
+                                
+                                <div class="col-md-6">
+                                    <p>What position are you applying for?</p>
+                                    <div class="form-floating">
+                                        <select class="form-control" id="country_name" name="apply_position" required>
+                                            <option value="" disabled selected>Select please</option>
+                                            <option value="sales">sales</option>
+                                            <option value="marketing">marketing</option>
+                                            <option value="IT">IT</option>
+                                            <option value="custmer services">custmer services</option>
+                                        </select>
+                                        <label for="category">category</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>What is your desired employment?</p>
+                                    <div class="form-floating">
+                                        <select class="form-control" id="country_name" name="worktime" required>
+                                            <option value="" disabled selected>Select please</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="part-time">part-time</option>
+                                            <option value="internship">internship</option>
+                                            <option value="work_home">work_home</option>
+                                            
+                                        </select>
+                                        <label for="work_time">work_time</label>
+                                    </div>
+                                </div>
+        
+                                <!-- Salary Range -->
+                                <div class="col-6">
+                                    <p>What is your desired pay?</p>
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="ammount" name="desired_pay" placeholder="Min Salary" required>
+                                        <label for="ammount">ammount</label>
+                                    </div>
+                                </div>
+                                
+                            
+                                <div class="col-6">
+                                    <p>What is your available start date</p>
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control" id="max_salary" name="avalible_date" placeholder="Date" required>
+                                        <label for="Date">Date</label>
+                                    </div>
+                                </div>
+                                <h6>Education</h6>
+                                <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="college/institute" name="college" placeholder="college/institute" required>
+                                        <label for="college/institute">college/institute</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="Department" name="department" placeholder="Department" required>
+                                        <label for="Department">Department</label>
+                                    </div>
+                                </div>  
+                                <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control" id="max_salary" name="E_start_date" placeholder="Date" required>
+                                        <label for="Date">Start_date</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                   
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control " id="max_salary" name="E_end_date" placeholder="Date" required>
+                                        <label for="Date">End_date</label>
+                                    </div>
+                                </div>
+                                 <h6>Work Experience</h6>
+                                 <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="company-name" name="company_name" placeholder="company-name" required>
+                                        <label for="company-name">company-name</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="position" name="position" placeholder="position" required>
+                                        <label for="position">position</label>
+                                    </div>
+                                </div>  
+                                <div class="col-6">
+                                    
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control datetimepicker" id="max_salary" name="ex_start_date" placeholder="Date" required>
+                                        <label for="Date">Start_date</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                   
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control datetimepicker" id="max_salary" name="ex_end_date" placeholder="Date" required>
+                                        <label for="Date">End_date</label>
+                                    </div>
+                                </div>   
+                                
+                                <!-- Job Description -->
+                              
+        
+                                <!-- Upload Logo -->
+                                <div class="col-12">
+                                    <label for="company_logo" class="form-label">Upload your cv</label>
+                                    <input class="form-control" type="file" id="cv" name="cv" accept=".pdf" required>
+                                </div>
+        
+                                <!-- Perks and Benefits -->
+                                <div class="col-12">
+                                    <label for="company_logo" class="form-label">Upload your cover phote</label>
+                                    <input class="form-control" type="file" id="cv_cover" name="cv_cover" accept="image/*" required>
+                                </div>
+                                <div class="col-4">
+                                   
+                                    <div class="form-floating">
+                                        <input type="date" class="form-control datetimepicker" id="date_posted" name="date_posted" placeholder="Date" required>
+                                        <label for="date_posted">current date</label>
+                                    </div>
+                                </div>   
+         
+                                <!-- Submit Button -->
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3" type="submit">apply Now</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact End -->
+        {% endblock body %}

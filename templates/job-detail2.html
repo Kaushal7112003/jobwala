@@ -1,0 +1,7 @@
+{% extends 'base3.html' if session.get('loggedin') else 'base2.html' %}
+
+{% block body %}
+{% with detail_route='/job-detail2', list_route='/job-list2' %}
+    {% include '_job_detail_body.html' %}
+{% endwith %}
+{% endblock body %}

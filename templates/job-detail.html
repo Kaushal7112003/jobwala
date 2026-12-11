@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+
+{% block body %}
+{% with detail_route='/jobdetail', list_route='/joblist' %}
+    {% include '_job_detail_body.html' %}
+{% endwith %}
+{% endblock body %}

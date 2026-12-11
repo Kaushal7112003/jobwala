@@ -1,0 +1,369 @@
+{% extends 'base.html' %}
+
+{% block body %}
+   
+
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jobs by Category Popup</title>
+<link
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+  rel="stylesheet"
+/>
+<style>
+  /* Reset and base styles */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: #f9faff;
+    color: #333;
+  }
+
+  h1 {
+    font-weight: 700;
+    color: #000000; /* changed title text to black */
+  }
+
+  .container-xxl {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+  }
+
+  /* Title */
+  .text-center {
+    text-align: center;
+  }
+
+  /* Category grid */
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .cat-item {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+    user-select: none;
+    color: #000000; /* general text color to black */
+  }
+  .cat-item:hover {
+    box-shadow: 0 12px 30px rgb(0 102 255 / 0.3);
+    transform: translateY(-6px);
+  }
+  .cat-item i {
+    color: #198754; /* green icon */
+    margin-bottom: 1rem;
+  }
+  .cat-item h6 {
+    margin: 0.5rem 0 1rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000000; /* category text black */
+  }
+  .cat-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #198754; /* vacancies text in green */
+    font-weight: 600;
+  }
+
+  /* Popup */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgb(0 0 0 / 0.48);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease forwards;
+  }
+  .popup-overlay.active {
+    display: flex;
+  }
+
+  .popup-content {
+    background: white;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.2);
+    padding: 2rem 2.5rem 2.5rem 2.5rem;
+    position: relative;
+    color: #000000; /* popup text black */
+  }
+  .popup-content h2 {
+    margin-top: 0;
+    font-weight: 700;
+    color: #0d47a1;
+  }
+  .popup-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+  .popup-content ul li {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eee;
+    font-size: 1rem;
+    color: #444;
+    transition: background-color 0.2s ease;
+  }
+  .popup-content ul li:last-child {
+    border-bottom: none;
+  }
+  .popup-content ul li:hover {
+    background-color: #e0f0ff;
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 1.5rem;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .popup-close:hover {
+    color: #0d47a1;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Scrollbar styling for popup */
+  .popup-content::-webkit-scrollbar {
+    width: 10px;
+  }
+  .popup-content::-webkit-scrollbar-thumb {
+    background-color: #0d47a1;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="container-xxl">
+    <h1 class="text-center">Explore By Category</h1>
+    <div class="categories" id="categoryContainer">
+      <!-- Category items inserted by JS -->
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay" id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-content">
+      <span class="popup-close" id="popupClose" aria-label="Close popup">&times;</span>
+      <h2 id="popupTitle">Category Jobs</h2>
+      <ul id="jobList"></ul>
+    </div>
+  </div>
+
+<script>
+  // Categories data with icons and jobs per category
+  const categories = [
+    {
+      name: "Marketing",
+      iconClass: "fa-solid fa-envelope",
+      link: "#",
+      vacancies: 123,
+      jobs: [
+        "Digital Marketing Specialist",
+        "SEO Analyst",
+        "Content Strategist",
+        "Social Media Manager",
+        "Email Marketing Coordinator"
+      ],
+    },
+    {
+      name: "Customer Service",
+      iconClass: "fa-solid fa-headset",
+      link: "#",
+      vacancies: 95,
+      jobs: [
+        "Customer Support Representative",
+        "Call Center Agent",
+        "Technical Support Specialist",
+        "Client Relations Manager",
+      ],
+    },
+    {
+      name: "Human Resource",
+      iconClass: "fa-solid fa-user-tie",
+      link: "#",
+      vacancies: 78,
+      jobs: [
+        "HR Manager",
+        "Recruitment Specialist",
+        "HR Coordinator",
+        "Employee Relations Specialist",
+      ],
+    },
+    {
+      name: "Project Management",
+      iconClass: "fa-solid fa-tasks",
+      link: "#",
+      vacancies: 67,
+      jobs: [
+        "Project Manager",
+        "Agile Coach",
+        "Scrum Master",
+        "Program Manager",
+      ],
+    },
+    {
+      name: "Business Development",
+      iconClass: "fa-solid fa-chart-line",
+      link: "#",
+      vacancies: 88,
+      jobs: [
+        "Business Development Manager",
+        "Sales Strategist",
+        "Market Analyst",
+      ],
+    },
+    {
+      name: "Sales & Communication",
+      iconClass: "fa-solid fa-hands-helping",
+      link: "#",
+      vacancies: 102,
+      jobs: [
+        "Sales Executive",
+        "Account Manager",
+        "Communication Specialist",
+        "Inside Sales Representative",
+      ],
+    },
+    {
+      name: "Teaching & Education",
+      iconClass: "fa-solid fa-book-reader",
+      link: "#",
+      vacancies: 49,
+      jobs: [
+        "Math Teacher",
+        "Science Educator",
+        "Curriculum Developer",
+        "Special Education Teacher",
+      ],
+    },
+    {
+      name: "Design & Creative",
+      iconClass: "fa-solid fa-compass-drafting",
+      link: "#",
+      vacancies: 30,
+      jobs: [
+        "Graphic Designer",
+        "UI/UX Designer",
+        "Creative Director",
+        "Illustrator",
+      ],
+    },
+  ];
+
+  const categoryContainer = document.getElementById("categoryContainer");
+  const popupOverlay = document.getElementById("popupOverlay");
+  const popupCloseBtn = document.getElementById("popupClose");
+  const popupTitle = document.getElementById("popupTitle");
+  const jobList = document.getElementById("jobList");
+
+  // Populate categories on page load
+  function renderCategories() {
+    categories.forEach((category, idx) => {
+      const catDiv = document.createElement("div");
+      catDiv.className = "cat-item";
+      catDiv.setAttribute("tabindex", "0");
+      catDiv.setAttribute("role", "button");
+      catDiv.setAttribute("aria-label", `View jobs in ${category.name} category`);
+      catDiv.setAttribute("data-index", idx);
+
+      catDiv.innerHTML = `
+        <i class="${category.iconClass} fa-3x mb-4"></i>
+        <h6>${category.name}</h6>
+        <p>${category.vacancies} Vacancies</p>
+      `;
+
+      // Add click event listener
+      catDiv.addEventListener("click", () => openPopup(idx));
+
+      // Add keyboard accessibility for Enter and Space
+      catDiv.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPopup(idx);
+        }
+      });
+
+      categoryContainer.appendChild(catDiv);
+    });
+  }
+
+  // Open popup and show jobs for selected category
+  function openPopup(categoryIdx) {
+    const category = categories[categoryIdx];
+    popupTitle.textContent = `${category.name} Jobs`;
+    jobList.innerHTML = "";
+
+    category.jobs.forEach((job) => {
+      const li = document.createElement("li");
+      li.textContent = job;
+      jobList.appendChild(li);
+    });
+
+    popupOverlay.classList.add("active");
+
+    // Focus on close button for accessibility
+    popupCloseBtn.focus();
+  }
+
+  // Close popup
+  function closePopup() {
+    popupOverlay.classList.remove("active");
+  }
+
+  popupCloseBtn.addEventListener("click", closePopup);
+
+  // Close popup on overlay click but not when clicking inside popup content
+  popupOverlay.addEventListener("click", (e) => {
+    if (e.target === popupOverlay) {
+      closePopup();
+    }
+  });
+
+  // Close popup on Escape key press
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && popupOverlay.classList.contains("active")) {
+      closePopup();
+    }
+  });
+
+  // Initial render
+  renderCategories();
+</script>
+</body>
+</html>
+
+
+
+        {% endblock body %}

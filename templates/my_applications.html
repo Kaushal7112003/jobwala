@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container-xxl py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">My Applications</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb text-uppercase">
+                <li class="breadcrumb-item"><a href="/dashboard">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">My Applications</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container-xxl py-5">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">Submitted Job Applications ({{ tracked | length }})</h2>
+            <a href="/joblist" class="btn btn-primary">Browse More Jobs</a>
+        </div>
+
+        {% if tracked %}
+        <div class="table-responsive bg-white shadow-sm rounded p-3">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Role</th>
+                        <th>Company / Location</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th>Updated</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in tracked %}
+                    <tr>
+                        <td class="fw-bold">{{ item.role_title }}</td>
+                        <td>{{ item.company_name }}</td>
+                        <td><span class="badge bg-success">{{ item.status }}</span></td>
+                        <td class="small text-muted">{{ item.notes or '-' }}</td>
+                        <td class="small text-muted">{{ item.updated_at.strftime('%d %b %Y') if item.updated_at else '' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="bg-light rounded p-5 text-center">
+            <h4 class="mb-3">You haven't applied to any jobs yet</h4>
+            <p class="text-muted mb-4">Explore live openings and click Quick Apply or Apply Now.</p>
+            <a href="/joblist" class="btn btn-primary py-3 px-5">Explore Real Jobs</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock body %}

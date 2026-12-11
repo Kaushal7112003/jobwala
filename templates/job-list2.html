@@ -1,0 +1,25 @@
+{% extends 'base3.html' if session.get('loggedin') else 'base2.html' %}
+
+{% block body %}
+<!-- Header Start -->
+<div class="container-xxl py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Live Job Listings</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb text-uppercase">
+                <li class="breadcrumb-item"><a href="/index2">Home</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">Job List</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Header End -->
+
+{% with search_route='/job-list2' %}
+    {% include '_search_and_categories.html' %}
+{% endwith %}
+
+{% with detail_route='/job-detail2', list_route='/job-list2' %}
+    {% include '_job_cards.html' %}
+{% endwith %}
+{% endblock body %}

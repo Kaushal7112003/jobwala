@@ -1,0 +1,105 @@
+{% set detail_endpoint = detail_route | default('/job-detail2') %}
+{% set list_endpoint = list_route | default('/job-list2') %}
+{% set all_jobs = jobs | default([]) %}
+{% set full_time_jobs = all_jobs | selectattr('job_type', 'equalto', 'Full Time') | list %}
+{% set part_time_jobs = all_jobs | selectattr('job_type', 'equalto', 'Part Time') | list %}
+
+{% macro render_job_card(job) %}
+<div class="job-item p-4 mb-4">
+    <div class="row g-4">
+        <div class="col-sm-12 col-md-8 d-flex align-items-center">
+            <img class="flex-shrink-0 img-fluid border rounded"
+                src="{{ normalize_logo(job.logo_path) }}" alt="{{ job.job_name }}"
+                style="width: 80px; height: 80px; object-fit: cover;">
+            <div class="text-start ps-4">
+                <h5 class="mb-3">
+                    <a href="{{ detail_endpoint }}/{{ job.id }}" class="text-dark text-decoration-none">{{ job.job_name }}</a>
+                    <small class="text-muted ms-2 fs-6">({{ job.category_name }})</small>
+                </h5>
+                <span class="text-truncate me-3"><i
+                        class="fa fa-map-marker-alt text-primary me-2"></i>{{ job.country_name }}</span>
+                <span class="text-truncate me-3"><i
+                        class="far fa-clock text-primary me-2"></i>{{ job.job_type }}</span>
+                <span class="text-truncate me-0"><i
+                        class="far fa-money-bill-alt text-primary me-2"></i>&#8377;{{ "{:,}".format(job.min_salary) }} -
+                    &#8377;{{ "{:,}".format(job.max_salary) }}</span>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4 d-flex flex-column align-items-start align-items-md-end justify-content-center">
+            <div class="d-flex mb-3">
+                <button type="button" class="btn btn-light btn-square me-2 jw-fav-btn" data-job-id="{{ job.id }}" title="Save Job">
+                    <i class="far fa-heart text-primary"></i>
+                </button>
+                <a class="btn btn-outline-primary me-2" href="{{ detail_endpoint }}/{{ job.id }}">View</a>
+                <a class="btn btn-primary" href="/create_post?position={{ job.job_name | urlencode }}">Apply Now</a>
+            </div>
+            <small class="text-truncate"><i class="far fa-calendar-alt text-primary me-2"></i>Posted: {{ job.date_posted.strftime('%d %b, %Y') if job.date_posted else 'Active' }}</small>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+<!-- Jobs Start (Original Jobwala Design + Real Database Listings) -->
+<div class="container-xxl py-5" id="live-jobs">
+    <div class="container">
+        <h1 class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">Job Listing</h1>
+        <div class="tab-class text-center wow fadeInUp" data-wow-delay="0.3s">
+            <ul class="nav nav-pills d-inline-flex justify-content-center border-bottom mb-5">
+                <li class="nav-item">
+                    <a class="d-flex align-items-center text-start mx-3 ms-0 pb-3 active" data-bs-toggle="pill"
+                        href="#tab-1">
+                        <h6 class="mt-n1 mb-0">Featured ({{ all_jobs | length }})</h6>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="d-flex align-items-center text-start mx-3 pb-3" data-bs-toggle="pill"
+                        href="#tab-2">
+                        <h6 class="mt-n1 mb-0">Full Time ({{ full_time_jobs | length }})</h6>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="d-flex align-items-center text-start mx-3 me-0 pb-3" data-bs-toggle="pill"
+                        href="#tab-3">
+                        <h6 class="mt-n1 mb-0">Part Time ({{ part_time_jobs | length }})</h6>
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div id="tab-1" class="tab-pane fade show p-0 active">
+                    {% if all_jobs %}
+                        {% for job in all_jobs %}
+                            {{ render_job_card(job) }}
+                        {% endfor %}
+                    {% else %}
+                        <div class="job-item p-4 mb-4 text-center">
+                            <h5>No matching jobs found</h5>
+                            <a class="btn btn-primary mt-2" href="{{ list_endpoint }}">Show All Jobs</a>
+                        </div>
+                    {% endif %}
+                    <a class="btn btn-primary py-3 px-5" href="{{ list_endpoint }}">Browse More Jobs</a>
+                </div>
+                <div id="tab-2" class="tab-pane fade show p-0">
+                    {% if full_time_jobs %}
+                        {% for job in full_time_jobs %}
+                            {{ render_job_card(job) }}
+                        {% endfor %}
+                    {% else %}
+                        <div class="job-item p-4 mb-4 text-center">No Full Time jobs match your search.</div>
+                    {% endif %}
+                    <a class="btn btn-primary py-3 px-5" href="{{ list_endpoint }}?job_type=Full+Time">Browse More Jobs</a>
+                </div>
+                <div id="tab-3" class="tab-pane fade show p-0">
+                    {% if part_time_jobs %}
+                        {% for job in part_time_jobs %}
+                            {{ render_job_card(job) }}
+                        {% endfor %}
+                    {% else %}
+                        <div class="job-item p-4 mb-4 text-center">No Part Time jobs match your search.</div>
+                    {% endif %}
+                    <a class="btn btn-primary py-3 px-5" href="{{ list_endpoint }}?job_type=Part+Time">Browse More Jobs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Jobs End -->

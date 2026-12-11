@@ -1,0 +1,342 @@
+/* ==========================================================================
+   Jobwala Modern Design System & Animations
+   ========================================================================== */
+
+:root {
+  --jw-primary: #00b074;
+  --jw-primary-dark: #008f5d;
+  --jw-accent: #0ea5e9;
+  --jw-indigo: #6366f1;
+  --jw-dark: #0f172a;
+  --jw-slate: #475569;
+  --jw-bg: #f8fafc;
+  --jw-card: #ffffff;
+  --jw-border: rgba(15, 23, 42, 0.08);
+  --jw-gradient: linear-gradient(135deg, #00b074 0%, #0ea5e9 100%);
+  --jw-shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --jw-shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Heebo", system-ui, -apple-system, sans-serif;
+  background: var(--jw-bg);
+  color: var(--jw-dark);
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand h1 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.container-xxl.bg-white {
+  background: var(--jw-bg) !important;
+}
+
+/* Navbar Polish */
+.navbar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--jw-border);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.navbar.jw-scrolled {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09) !important;
+}
+
+.navbar-brand h1 {
+  background: var(--jw-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800;
+  font-size: 1.75rem;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--jw-dark) !important;
+  transition: color 0.25s ease;
+}
+
+.navbar-light .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 2px;
+  background: var(--jw-gradient);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+
+.navbar-light .navbar-nav .nav-link:hover::after,
+.navbar-light .navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+  color: var(--jw-primary) !important;
+}
+
+/* Modern Buttons */
+.btn-primary {
+  background: var(--jw-gradient) !important;
+  border: none !important;
+  box-shadow: 0 10px 24px rgba(0, 176, 116, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(14, 165, 233, 0.32);
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: #0f172a !important;
+  transform: translateY(-2px);
+}
+
+/* Hero Carousel Modernization */
+.header-carousel .owl-carousel-item {
+  max-height: 580px;
+  overflow: hidden;
+}
+
+.header-carousel .owl-carousel-item img {
+  min-height: 480px;
+  max-height: 580px;
+  object-fit: cover;
+  filter: brightness(0.82);
+}
+
+.jw-hero-overlay {
+  background: linear-gradient(105deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.58) 55%, rgba(0, 176, 116, 0.28) 100%) !important;
+}
+
+.jw-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ecfdf5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  margin-bottom: 16px;
+}
+
+.jw-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: jwPulse 1.8s infinite;
+}
+
+/* Floating Search Container */
+.jw-search-band {
+  background: transparent !important;
+  padding: 0 16px !important;
+  margin-top: -44px;
+  position: relative;
+  z-index: 20;
+}
+
+.jw-search-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--jw-border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--jw-shadow-lg);
+}
+
+.jw-search-card .form-control,
+.jw-search-card .form-select {
+  height: 50px;
+  border-radius: 12px;
+  background: #f1f5f9 !important;
+  border: 1px solid transparent !important;
+  font-weight: 500;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.jw-search-card .form-control:focus,
+.jw-search-card .form-select:focus {
+  background: #fff !important;
+  border-color: var(--jw-primary) !important;
+  box-shadow: 0 0 0 4px rgba(0, 176, 116, 0.14) !important;
+}
+
+/* Category Cards */
+.cat-item {
+  display: block;
+  background: var(--jw-card);
+  border: 1px solid var(--jw-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--jw-shadow-sm);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--jw-gradient);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.cat-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cat-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 176, 116, 0.45) !important;
+  box-shadow: var(--jw-shadow-lg) !important;
+}
+
+.cat-item:hover::before {
+  opacity: 0.05;
+}
+
+.jw-cat-count {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(0, 176, 116, 0.1);
+  color: var(--jw-primary-dark);
+}
+
+/* Modern Job Cards */
+.job-item {
+  background: var(--jw-card);
+  border: 1px solid var(--jw-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--jw-shadow-sm);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+.job-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 176, 116, 0.45) !important;
+  box-shadow: var(--jw-shadow-lg) !important;
+}
+
+.jw-logo-box {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 14px !important;
+  border: 1px solid var(--jw-border) !important;
+  background: #fff;
+  padding: 4px;
+}
+
+.jw-badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0369a1;
+}
+
+.jw-badge-type {
+  background: rgba(0, 176, 116, 0.12);
+  color: #047857;
+}
+
+.jw-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-size: 0.9rem;
+  color: var(--jw-slate);
+}
+
+.jw-fav-btn.saved i {
+  font-weight: 900;
+  color: #ef4444 !important;
+  transform: scale(1.18);
+}
+
+.jw-fav-btn i {
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Tabs */
+.tab-class .nav-pills .nav-link,
+.tab-class .nav-pills a {
+  border-radius: 999px;
+  padding: 10px 22px !important;
+  margin: 0 6px !important;
+  border: 1px solid var(--jw-border);
+  background: #fff;
+  transition: all 0.28s ease;
+}
+
+.tab-class .nav-pills a.active {
+  background: var(--jw-gradient);
+  border-color: transparent !important;
+  box-shadow: 0 10px 22px rgba(0, 176, 116, 0.25);
+}
+
+.tab-class .nav-pills a.active h6 {
+  color: #fff !important;
+}
+
+/* Scroll Reveal Animation */
+.jw-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jw-reveal.jw-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer Modernization */
+.footer {
+  background: linear-gradient(180deg, #0f172a 0%, #020617 100%) !important;
+}
+
+@keyframes jwPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+@media (max-width: 768px) {
+  .jw-search-band {
+    margin-top: 16px;
+  }
+}

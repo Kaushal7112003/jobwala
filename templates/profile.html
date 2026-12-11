@@ -1,0 +1,25 @@
+<!-- profile.html -->
+{% extends 'base.html' %}
+
+{% block body %}
+<form method="POST" enctype="multipart/form-data">
+    <div class="profile-container">
+        <h2>{{ user.username }}'s Profile</h2>
+        {% if user.profile_img %}
+        <p>Current Picture:</p>
+        <img src="{{ normalize_logo(user.profile_img) }}" alt="Profile Picture" style="max-width: 180px; height: auto; margin-bottom: 10px; border-radius: 12px;">
+        {% endif %}
+    
+        <p>Email: {{ user.email }}</p>
+        <p>Last Name: {{ user.last_name }}</p>
+        <p>Bio: {{ user.bio }}</p>
+        <p>Phone: {{ user.phone }}</p>
+        <a href="dashboard" class="btn btn-primary">Close</a>
+        <a href="{{ url_for('edit_profile', username=user.username) }}">Edit Profile</a>
+    </div>
+</form>
+
+{% endblock %}
+
+
+

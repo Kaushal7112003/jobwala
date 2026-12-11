@@ -1,0 +1,113 @@
+{% set detail_endpoint = detail_route | default('/job-detail2') %}
+{% set list_endpoint = list_route | default('/job-list2') %}
+
+<!-- Header End -->
+<div class="container-xxl py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">{{ job.job_name if job else 'Job Detail' }}</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb text-uppercase">
+                <li class="breadcrumb-item"><a href="{{ list_endpoint }}">Jobs</a></li>
+                <li class="breadcrumb-item text-white active" aria-current="page">{{ job.category_name if job else 'Job Detail' }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Header End -->
+
+<!-- Job Detail Start (Original Design + Real MySQL Data + Working Quick Apply) -->
+<div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if job %}
+        <div class="row gy-5 gx-4">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center mb-5">
+                    <img class="flex-shrink-0 img-fluid border rounded" src="{{ normalize_logo(job.logo_path) }}" alt="{{ job.job_name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                    <div class="text-start ps-4">
+                        <h3 class="mb-3">{{ job.job_name }}</h3>
+                        <span class="text-truncate me-3"><i class="fa fa-map-marker-alt text-primary me-2"></i>{{ job.country_name }}</span>
+                        <span class="text-truncate me-3"><i class="far fa-clock text-primary me-2"></i>{{ job.job_type }}</span>
+                        <span class="text-truncate me-0"><i class="far fa-money-bill-alt text-primary me-2"></i>&#8377;{{ "{:,}".format(job.min_salary) }} - &#8377;{{ "{:,}".format(job.max_salary) }}</span>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">Job description</h4>
+                    <p>{{ job.job_description }}</p>
+                    <h4 class="mb-3">Responsibility</h4>
+                    <p>{{ job.Responsibility }}</p>
+                    <h4 class="mb-3">Qualifications</h4>
+                    <p>{{ job.Qualifications }}</p>
+                </div>
+
+                <div class="">
+                    <h4 class="mb-4">Apply For This Job</h4>
+                    <form action="/quick-apply/{{ job.id }}" method="POST" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="file" name="cv" accept=".pdf,.png,.jpg,.jpeg" class="form-control bg-white" title="Upload Resume / CV">
+                            </div>
+                            <div class="col-12">
+                                <textarea name="notes" class="form-control" rows="4" placeholder="Cover letter or short note"></textarea>
+                            </div>
+                            <div class="col-12 d-flex flex-wrap gap-2">
+                                <button class="btn btn-primary px-5 py-3" type="submit">Quick Apply Now</button>
+                                <a class="btn btn-outline-primary px-4 py-3" href="/create_post?position={{ job.job_name | urlencode }}">Full Application Form</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="bg-light rounded p-5 mb-4 wow slideInUp" data-wow-delay="0.1s">
+                    <h4 class="mb-4">Job Summary</h4>
+                    <p><i class="fa fa-angle-right text-primary me-2"></i>Published On: {{ job.date_posted.strftime('%d %b, %Y') if job.date_posted else 'Active' }}</p>
+                    <p><i class="fa fa-angle-right text-primary me-2"></i>Category: {{ job.category_name }}</p>
+                    <p><i class="fa fa-angle-right text-primary me-2"></i>Job Nature: {{ job.job_type }}</p>
+                    <p><i class="fa fa-angle-right text-primary me-2"></i>Salary: &#8377;{{ "{:,}".format(job.min_salary) }} - &#8377;{{ "{:,}".format(job.max_salary) }}</p>
+                    <p class="m-0"><i class="fa fa-angle-right text-primary me-2"></i>Location: {{ job.country_name }}</p>
+                </div>
+                <div class="bg-light rounded p-5 wow slideInUp" data-wow-delay="0.1s">
+                    <h4 class="mb-4">More Open Jobs</h4>
+                    {% for other in (user | default([]))[:5] %}
+                        {% if other.id != job.id %}
+                        <p class="mb-2">
+                            <a href="{{ detail_endpoint }}/{{ other.id }}" class="text-dark text-decoration-none">
+                                <i class="fa fa-angle-right text-primary me-2"></i>{{ other.job_name }} ({{ other.country_name }})
+                            </a>
+                        </p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="bg-light rounded p-5 text-center">
+            <h4 class="mb-3">No job listings available yet</h4>
+            <a href="{{ list_endpoint }}" class="btn btn-primary">Browse Jobs</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<!-- Job Detail End -->

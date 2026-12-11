@@ -1,0 +1,67 @@
+{% set search_action = search_route | default('/job-list2') %}
+{% set current_filters = filters | default({}) %}
+
+<!-- Search Start (Original Green Jobwala Design + Real MySQL Filters) -->
+<div class="container-fluid bg-primary mb-5 wow fadeIn" data-wow-delay="0.1s" style="padding: 35px;" id="searchjob">
+    <div class="container">
+        <form action="{{ search_action }}" method="GET">
+            <div class="row g-2">
+                <div class="col-md-10">
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <input type="text" name="q" value="{{ current_filters.get('q', '') }}"
+                                class="form-control border-0" placeholder="Keyword (e.g. Python, Flask, SQL)" />
+                        </div>
+                        <div class="col-md-4">
+                            <select name="category" class="form-select border-0">
+                                <option value="">Category</option>
+                                {% for cat in categories | default([]) %}
+                                    <option value="{{ cat.id }}" {% if current_filters.get('category') == (cat.id | string) or current_filters.get('category') == cat.name %}selected{% endif %}>
+                                        {{ cat.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <select name="location" class="form-select border-0">
+                                <option value="">Location</option>
+                                {% for loc in locations | default([]) %}
+                                    <option value="{{ loc }}" {% if current_filters.get('location') == loc %}selected{% endif %}>
+                                        {{ loc }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-dark border-0 w-100">Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Search End -->
+
+<!-- Category Start (Original Design + Real Vacancy Counts) -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <h1 class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">Explore By Category</h1>
+        <div class="row g-4">
+            {% set cat_icons = [
+                'fa-mail-bulk', 'fa-headset', 'fa-user-tie', 'fa-tasks',
+                'fa-chart-line', 'fa-hands-helping', 'fa-book-reader', 'fa-drafting-compass'
+            ] %}
+            {% for cat in (categories | default([]))[:8] %}
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.{{ (loop.index0 % 4) * 2 + 1 }}s">
+                <a class="cat-item rounded p-4" href="{{ search_action }}?category={{ cat.id }}">
+                    <i class="fa fa-3x {{ cat_icons[loop.index0 % (cat_icons|length)] }} text-primary mb-4"></i>
+                    <h6 class="mb-3">{{ cat.name }}</h6>
+                    <p class="mb-0">{{ category_counts.get(cat.name, 0) }} Vacancy</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Category End -->

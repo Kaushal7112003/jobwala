@@ -1,0 +1,491 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Vacancies by Category</title>
+    <!-- Link to Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+        }
+        .category-card {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .category-card:hover {
+            background-color: #e2e6ea;
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        .category-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .vacancy-count {
+            font-size: 18px;
+            color: #28a745;
+        }
+        .container {
+            max-width: 1200px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center mb-5">Explore Job Vacancies by Category</h1>
+    <div class="row">
+
+        <!-- Marketing Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Marketing</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Customer Service Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Customer Service</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Human Resource Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Human Resource</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Project Management Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Project Management</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Business Development Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Business Development</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Sales & Communication Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Sales & Communication</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Teaching & Education Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Teaching & Education</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+        <!-- Design & Creative Category -->
+        <div class="col-md-3 mb-4">
+            <div class="category-card">
+                <div class="category-title">Design & Creative</div>
+                <div class="vacancy-count">123 Vacancies</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Link to Bootstrap JS (Optional, for responsive behavior) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html> {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Job Vacancies</title>
+    <!-- Link to Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-top: 20px;
+        }
+        .job-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .vacancy-table {
+            margin-top: 30px;
+        }
+        .search-bar {
+            margin-bottom: 20px;
+        }
+        .job-card {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .job-card:hover {
+            background-color: #e2e6ea;
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        .apply-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .apply-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center mb-5">Marketing Job Vacancies</h1>
+    
+    <!-- Search Bar -->
+    <div class="row search-bar">
+        <div class="col-md-6 offset-md-3">
+            <input type="text" class="form-control" placeholder="Search jobs..." id="searchInput">
+        </div>
+    </div>
+    
+    <!-- Job Listings -->
+    <div id="jobListings" class="row">
+        <!-- Marketing Manager -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Marketing Manager</div>
+            <p><strong>Location:</strong> New York, NY</p>
+            <p><strong>Salary:</strong> $80,000 - $100,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <!-- Digital Marketing Specialist -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Digital Marketing Specialist</div>
+            <p><strong>Location:</strong> Remote</p>
+            <p><strong>Salary:</strong> $50,000 - $70,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <!-- Content Marketing Strategist -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Content Marketing Strategist</div>
+            <p><strong>Location:</strong> San Francisco, CA</p>
+            <p><strong>Salary:</strong> $65,000 - $85,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <!-- Social Media Manager -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Social Media Manager</div>
+            <p><strong>Location:</strong> Chicago, IL</p>
+            <p><strong>Salary:</strong> $55,000 - $75,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <!-- Marketing Coordinator -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Marketing Coordinator</div>
+            <p><strong>Location:</strong> Los Angeles, CA</p>
+            <p><strong>Salary:</strong> $45,000 - $60,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+
+        <!-- Marketing Data Analyst -->
+        <div class="col-md-4 mb-4 job-card">
+            <div class="job-title">Marketing Data Analyst</div>
+            <p><strong>Location:</strong> Remote</p>
+            <p><strong>Salary:</strong> $70,000 - $90,000 per year</p>
+            <button class="apply-btn">Apply Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Link to Bootstrap JS and Optional JavaScript -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    // Search functionality (case insensitive search)
+    document.getElementById("searchInput").addEventListener("input", function () {
+        var searchValue = this.value.toLowerCase();
+        var jobListings = document.getElementById("jobListings").getElementsByClassName("job-card");
+
+        for (var i = 0; i < jobListings.length; i++) {
+            var jobTitle = jobListings[i].getElementsByClassName("job-title")[0].innerText.toLowerCase();
+            if (jobTitle.indexOf(searchValue) !== -1) {
+                jobListings[i].style.display = "";
+            } else {
+                jobListings[i].style.display = "none";
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Job Vacancies</title>
+    <!-- Link to Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .search-bar {
+            margin-bottom: 30px;
+        }
+        .form-control {
+            border-radius: 25px;
+            padding: 15px;
+            font-size: 16px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        .job-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0px 6px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 15px 20px rgba(0,0,0,0.15);
+        }
+        .job-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        .location, .salary {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .apply-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .apply-btn:hover {
+            background-color: #218838;
+        }
+        .col-md-4 {
+            display: flex;
+            justify-content: center;
+        }
+        .job-listing {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        @media (max-width: 767px) {
+            .col-md-4 {
+                flex-basis: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center">Marketing Job Vacancies</h1>
+    
+    <!-- Search Bar -->
+    <div class="row search-bar">
+        <div class="col-md-6 offset-md-3">
+            <input type="text" class="form-control" placeholder="Search job titles..." id="searchInput">
+        </div>
+    </div>
+
+    <!-- Job Listings -->
+    <div id="jobListings" class="job-listing">
+        <!-- Marketing Manager -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Marketing Manager</div>
+                <p class="location"><strong>Location:</strong> New York, NY</p>
+                <p class="salary"><strong>Salary:</strong> $80,000 - $100,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- Digital Marketing Specialist -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Digital Marketing Specialist</div>
+                <p class="location"><strong>Location:</strong> Remote</p>
+                <p class="salary"><strong>Salary:</strong> $50,000 - $70,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- Content Marketing Strategist -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Content Marketing Strategist</div>
+                <p class="location"><strong>Location:</strong> San Francisco, CA</p>
+                <p class="salary"><strong>Salary:</strong> $65,000 - $85,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- Social Media Manager -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Social Media Manager</div>
+                <p class="location"><strong>Location:</strong> Chicago, IL</p>
+                <p class="salary"><strong>Salary:</strong> $55,000 - $75,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- Marketing Coordinator -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Marketing Coordinator</div>
+                <p class="location"><strong>Location:</strong> Los Angeles, CA</p>
+                <p class="salary"><strong>Salary:</strong> $45,000 - $60,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+
+        <!-- Marketing Data Analyst -->
+        <div class="col-md-4">
+            <div class="job-card">
+                <div class="job-title">Marketing Data Analyst</div>
+                <p class="location"><strong>Location:</strong> Remote</p>
+                <p class="salary"><strong>Salary:</strong> $70,000 - $90,000/year</p>
+                <button class="apply-btn">Apply Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Link to Bootstrap JS and Optional JavaScript -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    // Search functionality (case insensitive search)
+    document.getElementById("searchInput").addEventListener("input", function () {
+        var searchValue = this.value.toLowerCase();
+        var jobListings = document.getElementById("jobListings").getElementsByClassName("job-card");
+
+        for (var i = 0; i < jobListings.length; i++) {
+            var jobTitle = jobListings[i].getElementsByClassName("job-title")[0].innerText.toLowerCase();
+            if (jobTitle.indexOf(searchValue) !== -1) {
+                jobListings[i].style.display = "";
+            } else {
+                jobListings[i].style.display = "none";
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
+{% extends 'base.html' %}
+
+{% block body %}
+
+    <div class="profile-container">
+          
+        <div class="row">    
+            <h2>User Profile</h2>
+        </div>
+        <img src="https://www.codekit.in/image/user.png" 
+        alt="Profile Picture" class="profile-picture">
+        <div class="row">    
+            <strong class="gfg"> Logged in : {{session.username}} </strong>
+       </div>
+        {% for user in user%}
+        <p> {{user.last_name}}</p>
+        <p> {{user.email}}</p>
+        <p> {{user[2]}}</p>
+       
+        <div class="row">
+            <a href="logout"> Logout</a>
+            <a href="edit_profile/{{user['id']}}"> edit_profile</a>
+        </div>
+        {% endfor%} 
+           
+    </div>
+    {% for user in user%}
+                       
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gy-5 gx-4">
+                <div class="col-lg-8">
+                    
+                       
+                   
+                   
+
+          
+                    <div class="d-flex mb-3">
+                      
+                    
+                        <a class="btn btn-primary" href="edit_profile/{{user['id']}}">Delete</a>
+                    </div>
+                </div>
+    
+                
+            </div>
+        </div>
+    </div>
+    {% endfor%}  
+    {% endblock body %}
+       
+

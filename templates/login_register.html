@@ -1,0 +1,111 @@
+{% extends 'base2.html' %}
+
+{% block body %}
+<div class="container-xxl py-5" style="min-height: 78vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="bg-white border rounded-4 shadow-lg overflow-hidden">
+                    <div class="row g-0">
+                        <!-- Left Brand Panel -->
+                        <div class="col-md-5 p-4 p-lg-5 text-white d-flex flex-column justify-content-between"
+                            style="background: linear-gradient(145deg, #0f172a 0%, #064e3b 55%, #00b074 100%);">
+                            <div>
+                                <span class="badge bg-white text-primary px-3 py-2 mb-3">
+                                    Candidate Portal
+                                </span>
+                                <h2 class="text-white mb-3">Welcome to Jobwala</h2>
+                                <p class="text-white-50 mb-4">
+                                    Sign in with your username or email to browse live jobs, manage your profile, and submit applications.
+                                </p>
+                            </div>
+                            <div class="small text-white-50">
+                                <p class="mb-2"><i class="fa fa-check-circle text-white me-2"></i>Real-time MySQL job listings</p>
+                                <p class="mb-2"><i class="fa fa-check-circle text-white me-2"></i>One-click CV &amp; cover letter uploads</p>
+                                <p class="mb-0"><i class="fa fa-check-circle text-white me-2"></i>Hiring? <a href="/company" class="text-white text-decoration-underline">Switch to Company Login</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Right Auth Form Panel -->
+                        <div class="col-md-7 p-4 p-lg-5">
+                            {% with messages = get_flashed_messages(with_categories=true) %}
+                                {% if messages %}
+                                    {% for category, message in messages %}
+                                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3" role="alert">
+                                            {{ message }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            {% endwith %}
+
+                            <ul class="nav nav-pills mb-4 gap-2" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4 {% if request.args.get('mode') != 'register' %}active{% endif %}"
+                                        id="signin-tab" data-bs-toggle="pill" data-bs-target="#signin-pane" type="button" role="tab">
+                                        Sign In
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4 {% if request.args.get('mode') == 'register' %}active{% endif %}"
+                                        id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup-pane" type="button" role="tab">
+                                        Create Account
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <!-- Sign In Form -->
+                                <div class="tab-pane fade {% if request.args.get('mode') != 'register' %}show active{% endif %}" id="signin-pane" role="tabpanel">
+                                    <form action="/login" method="POST">
+                                        <div class="mb-3">
+                                            <label for="login-username" class="form-label fw-semibold">Username or Email</label>
+                                            <input type="text" id="login-username" name="username" class="form-control form-control-lg rounded-3"
+                                                placeholder="Enter username or email" required>
+                                        </div>
+                                        <div class="mb-4">
+                                            <label for="login-password" class="form-label fw-semibold">Password</label>
+                                            <input type="password" id="login-password" name="password" class="form-control form-control-lg rounded-3"
+                                                placeholder="Enter password" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold">
+                                            Sign In <i class="fa fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Register Form -->
+                                <div class="tab-pane fade {% if request.args.get('mode') == 'register' %}show active{% endif %}" id="signup-pane" role="tabpanel">
+                                    <form action="{{ url_for('register') }}" method="POST">
+                                        <div class="row g-3">
+                                            <div class="col-sm-6">
+                                                <label for="reg-username" class="form-label fw-semibold">Username</label>
+                                                <input type="text" id="reg-username" name="username" class="form-control rounded-3" placeholder="Choose username" required>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label for="reg-email" class="form-label fw-semibold">Email</label>
+                                                <input type="email" id="reg-email" name="email" class="form-control rounded-3" placeholder="you@example.com" required>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label for="reg-password" class="form-label fw-semibold">Password</label>
+                                                <input type="password" id="reg-password" name="password" class="form-control rounded-3" placeholder="Create password" required>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label for="reg-confirm" class="form-label fw-semibold">Confirm Password</label>
+                                                <input type="password" id="reg-confirm" name="confirm_password" class="form-control rounded-3" placeholder="Repeat password" required>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold mt-4">
+                                            Create Candidate Account <i class="fa fa-user-plus ms-2"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}
