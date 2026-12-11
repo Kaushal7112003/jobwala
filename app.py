@@ -211,6 +211,8 @@ def contact3():
 
 
 @app.route('/job-list2')
+@app.route('/job-list')
+@app.route('/jobs')
 def job_list2():
     ctx = _get_job_view_context()
     return render_template('job-list2.html', user=ctx["jobs"], **ctx)
@@ -218,6 +220,8 @@ def job_list2():
 
 @app.route('/job-detail2')
 @app.route('/job-detail2/<int:job_id>')
+@app.route('/job-detail')
+@app.route('/job-detail/<int:job_id>')
 def job_detail2(job_id=None):
     target_id = job_id or request.args.get("id", type=int)
     selected_job = db.session.get(Job, target_id) if target_id else Job.query.order_by(Job.date_posted.desc()).first()
